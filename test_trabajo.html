@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Tu trabajo te está drenando o te está formando? · No estás solo</title>
+<meta name="description" content="Un test breve para descubrir si tu trabajo te está apagando o te está formando — y recordarte de qué eres capaz fuera de él.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Paleta Kervin Duran, en versión suavizada y calmada */
+    --cream:#F5F5FB;
+    --cream-deep:#E9EAF6;
+    --ink:#2C3556;
+    --ink-soft:#5E6688;
+    --clay:#E68066;
+    --clay-deep:#D26A4E;
+    --sage:#8587CF;
+    --sage-deep:#5C61A6;
+    --rose:#D9CEEC;
+    --amber:#EEB06C;
+    --card:#FFFFFF;
+    --line:#E5E5F1;
+    --shadow:rgba(44,53,86,.13);
+    --grafito:#5A6184;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Mulish',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    background:
+      radial-gradient(1100px 600px at 85% -5%, #FBE3DA 0%, transparent 55%),
+      radial-gradient(900px 700px at -10% 25%, #E7E7F7 0%, transparent 50%),
+      radial-gradient(800px 800px at 50% 120%, #E1E6F6 0%, transparent 55%),
+      var(--cream);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding:clamp(20px,5vw,64px) 18px 56px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index:0;
+  }
+
+  .wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;}
+
+  /* ---------- shared bits ---------- */
+  .eyebrow{
+    display:inline-block;
+    font-size:.76rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--clay-deep);
+    font-weight:700;
+    margin-bottom:16px;
+  }
+  .eyebrow::before,.eyebrow::after{
+    content:"";display:inline-block;width:24px;height:1px;
+    background:var(--clay);vertical-align:middle;margin:0 11px;opacity:.6;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(1.95rem,6.4vw,2.9rem);
+    line-height:1.1;letter-spacing:-.01em;color:var(--ink);
+  }
+  h1 em{font-style:italic;color:var(--clay-deep);}
+  .lede{
+    font-size:clamp(1rem,2.6vw,1.1rem);color:var(--ink-soft);
+    max-width:46ch;margin:18px auto 0;
+  }
+  .lede strong{color:var(--sage-deep);font-weight:700;}
+
+  .screen{animation:rise .7s ease both;}
+  .screen[hidden]{display:none;}
+
+  /* ---------- intro ---------- */
+  .intro{text-align:center;padding:clamp(18px,4vw,34px) 6px 8px;}
+  .intro .lumi-stage{
+    width:clamp(118px,30vw,148px);margin:6px auto 2px;color:var(--grafito);
+  }
+  .intro .lumi-stage svg{width:100%;height:auto;display:block;animation:float 5.5s ease-in-out infinite;}
+
+  .btn{
+    appearance:none;cursor:pointer;border:none;
+    font-family:'Mulish',sans-serif;font-weight:700;font-size:1rem;
+    color:#fff;background:var(--clay-deep);
+    padding:15px 38px;border-radius:999px;
+    box-shadow:0 14px 30px -12px rgba(210,106,78,.7);
+    transition:transform .18s ease,box-shadow .18s ease,background .2s;
+    letter-spacing:.01em;
+  }
+  .btn:hover{background:var(--clay);transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(210,106,78,.75);}
+  .btn:active{transform:translateY(0);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none;}
+  .btn.ghost{
+    background:transparent;color:var(--sage-deep);
+    box-shadow:none;border:1.6px solid var(--rose);padding:13px 30px;
+  }
+  .btn.ghost:hover{background:#fff;border-color:var(--sage);color:var(--sage);transform:none;}
+  .start-row{margin-top:22px;display:flex;justify-content:center;}
+
+  .tiny{font-size:.84rem;color:var(--ink-soft);margin-top:16px;}
+
+  /* ---------- card (seed + quiz + result) ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:clamp(22px,4.4vw,34px);
+    box-shadow:0 16px 40px -24px var(--shadow);
+  }
+
+  .seed-q,.quiz-q{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(1.3rem,4vw,1.62rem);line-height:1.25;color:var(--ink);
+    margin-bottom:6px;
+  }
+  .seed-hint{color:var(--ink-soft);font-size:.96rem;margin-bottom:22px;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;}
+  .chip{
+    appearance:none;cursor:pointer;font-family:'Mulish',sans-serif;
+    font-weight:600;font-size:.98rem;color:var(--ink);
+    background:var(--cream);border:1.6px solid var(--line);
+    padding:12px 18px;border-radius:14px;transition:.18s;
+  }
+  .chip:hover{border-color:var(--sage);color:var(--sage-deep);transform:translateY(-1px);}
+  .chip.sel{background:linear-gradient(180deg,#EDEDF7,#E4E5F4);border-color:var(--sage);color:var(--sage-deep);box-shadow:0 0 0 4px rgba(133,135,207,.16);}
+
+  .seed-other{margin-top:18px;display:none;}
+  .seed-other.show{display:block;animation:rise .4s ease both;}
+  .seed-other input{
+    width:100%;font-family:'Mulish',sans-serif;font-size:1rem;color:var(--ink);
+    background:var(--cream);border:1.6px solid var(--line);border-radius:14px;
+    padding:13px 16px;outline:none;transition:.18s;
+  }
+  .seed-other input:focus{border-color:var(--sage);box-shadow:0 0 0 4px rgba(133,135,207,.16);}
+
+  .seed-actions{margin-top:26px;display:flex;justify-content:center;}
+
+  /* ---------- quiz progress ---------- */
+  .progress{margin-bottom:24px;}
+  .progress-top{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:.8rem;color:var(--ink-soft);font-weight:600;
+    letter-spacing:.04em;margin-bottom:9px;text-transform:uppercase;
+  }
+  .bar{height:6px;background:var(--cream-deep);border-radius:999px;overflow:hidden;}
+  .bar > span{
+    display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--sage),var(--clay));
+    width:0;transition:width .45s cubic-bezier(.4,0,.2,1);
+  }
+
+  .opts{list-style:none;display:flex;flex-direction:column;gap:13px;margin-top:8px;}
+  .opt{
+    appearance:none;cursor:pointer;text-align:left;width:100%;
+    font-family:'Mulish',sans-serif;font-size:1.02rem;font-weight:500;color:var(--ink);
+    background:var(--cream);border:1.6px solid var(--line);border-radius:16px;
+    padding:16px 18px;display:flex;align-items:center;gap:14px;transition:.16s;line-height:1.4;
+  }
+  .opt:hover{border-color:var(--sage);transform:translateY(-1px);box-shadow:0 8px 20px -14px var(--shadow);}
+  .opt .mark{
+    flex:none;width:18px;height:18px;border-radius:50%;
+    border:2px solid var(--rose);transition:.16s;
+  }
+  .opt:hover .mark{border-color:var(--sage);}
+  .opt.chosen{border-color:var(--clay);background:linear-gradient(180deg,#FBE8E0,#F7DFD5);}
+  .opt.chosen .mark{border-color:var(--clay-deep);background:var(--clay-deep);box-shadow:inset 0 0 0 3px #fff;}
+
+  .quiz-back{
+    margin-top:20px;background:none;border:none;cursor:pointer;
+    color:var(--ink-soft);font-family:'Mulish',sans-serif;font-size:.9rem;font-weight:600;
+    padding:4px 2px;transition:.18s;
+  }
+  .quiz-back:hover{color:var(--sage-deep);}
+  .quiz-back[hidden]{display:none;}
+
+  /* ---------- result ---------- */
+  .result-head{text-align:center;margin-bottom:8px;}
+  .result-lumi{width:clamp(110px,28vw,140px);margin:0 auto 6px;color:var(--grafito);}
+  .result-lumi svg{width:100%;height:auto;display:block;animation:float 5.5s ease-in-out infinite;}
+  .result-label{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:500;
+    font-size:clamp(1.5rem,5vw,2rem);line-height:1.2;margin-top:6px;
+  }
+  .res-forma .result-label{color:var(--sage-deep);}
+  .res-cruce .result-label{color:var(--amber);}
+  .res-roba .result-label{color:var(--clay-deep);}
+
+  .result-body p{margin-top:16px;font-size:1.04rem;color:var(--ink);}
+  .result-body p.soft{color:var(--ink-soft);font-size:.99rem;}
+
+  .divider{
+    border:none;border-top:1.6px dashed var(--line);
+    margin:26px 0;
+  }
+
+  /* reflection chips */
+  .reflect-title{
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.06rem;color:var(--ink);
+    margin-bottom:4px;
+  }
+  .reflect-sub{font-size:.9rem;color:var(--ink-soft);margin-bottom:16px;}
+  .reflect{display:flex;flex-direction:column;gap:11px;}
+  .rf{
+    display:flex;align-items:center;gap:12px;font-size:.98rem;font-weight:600;color:var(--ink);
+  }
+  .rf .led{flex:none;width:13px;height:13px;border-radius:50%;border:2px solid var(--rose);}
+  .rf.on .led{background:var(--sage);border-color:var(--sage);box-shadow:0 0 0 4px rgba(133,135,207,.2);}
+  .rf.half .led{background:linear-gradient(90deg,var(--amber) 50%,transparent 50%);border-color:var(--amber);}
+  .rf.off{color:var(--ink-soft);}
+  .rf.off .led{background:#fff;border-color:var(--line);}
+  .rf .led-state{margin-left:auto;font-size:.8rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;}
+  .rf.on .led-state{color:var(--sage-deep);}
+  .rf.half .led-state{color:#C98A45;}
+  .rf.off .led-state{color:var(--ink-soft);opacity:.7;}
+
+  /* micro step */
+  .step{
+    background:linear-gradient(180deg,#EFEFF8,#E7E8F5);
+    border:1px solid var(--line);border-radius:18px;padding:20px 22px;
+  }
+  .step .step-tag{
+    display:block;font-family:'Fraunces',serif;font-weight:600;font-size:1.04rem;
+    color:var(--sage-deep);margin-bottom:6px;
+  }
+  .step .dream{font-style:italic;color:var(--ink);}
+
+  /* rescue / resources */
+  .rescue{
+    background:linear-gradient(180deg,#FBE8E0,#F7DDD2);
+    border:1.6px dashed rgba(210,106,78,.5);border-radius:18px;
+    padding:20px 22px;font-size:1rem;color:var(--ink);
+  }
+  .rescue strong{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:1.08rem;color:var(--clay-deep);margin-bottom:5px;}
+  .resources{font-size:.99rem;color:var(--ink-soft);}
+  .result-body a, .rescue a, .resources a{
+    color:var(--clay-deep);font-weight:700;text-decoration:none;
+    border-bottom:1.6px solid rgba(210,106,78,.4);transition:.2s;
+  }
+  .result-body a:hover, .rescue a:hover, .resources a:hover{color:var(--clay);border-color:var(--clay);}
+
+  .closing-line{
+    font-family:'Fraunces',serif;font-style:italic;
+    font-size:clamp(1.12rem,3.4vw,1.34rem);line-height:1.45;
+    color:var(--clay-deep);text-align:center;
+  }
+
+  .result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+
+  /* footer credit (validation) */
+  .credit{
+    margin-top:26px;text-align:center;font-size:.82rem;color:var(--ink-soft);
+    line-height:1.55;max-width:52ch;margin-inline:auto;
+  }
+  .credit b{color:var(--sage-deep);font-weight:700;}
+
+  .copied{
+    text-align:center;font-size:.85rem;color:var(--sage-deep);font-weight:700;
+    margin-top:12px;height:1.2em;opacity:0;transition:opacity .3s;
+  }
+  .copied.show{opacity:1;}
+
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ INTRO ============ -->
+  <section class="screen intro" id="screen-intro">
+    <h1>¿Tu trabajo te está <em>drenando</em><br>o te está <em>formando</em>?</h1>
+    <p class="lede">A veces lo peor que te puede pasar en el trabajo termina siendo lo mejor. <strong>7 preguntas rápidas</strong> para ver qué te está haciendo de verdad — y recordarte de qué eres capaz fuera de él.</p>
+    <div class="lumi-stage" id="lumi-intro" aria-hidden="true"></div>
+    <div class="start-row">
+      <button class="btn" id="go-seed">Empezar</button>
+    </div>
+    <p class="tiny">Es anónimo y toma menos de 2 minutos.</p>
+  </section>
+
+  <!-- ============ SEED (variable) ============ -->
+  <section class="screen" id="screen-seed" hidden>
+    <div class="card">
+      <p class="seed-q">Si nadie te lo impidiera, ¿qué te gustaría crear?</p>
+      <p class="seed-hint">No importa si suena pequeño o imposible. Solo elige lo que más se acerque.</p>
+      <div class="chips" id="seed-chips">
+        <button class="chip" data-dream="escribir">Escribir</button>
+        <button class="chip" data-dream="cocinar">Cocinar / enseñar</button>
+        <button class="chip" data-dream="manos">Crear con mis manos</button>
+        <button class="chip" data-dream="emprender">Emprender algo propio</button>
+        <button class="chip" data-dream="arte">Arte / música</button>
+        <button class="chip" data-dream="otra">Otra cosa…</button>
+      </div>
+      <div class="seed-other" id="seed-other">
+        <input type="text" id="seed-other-input" maxlength="60" placeholder="¿Qué te gustaría crear? (en pocas palabras)">
+      </div>
+      <div class="seed-actions">
+        <button class="btn" id="go-quiz" disabled>Continuar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="screen" id="screen-quiz" hidden>
+    <div class="card">
+      <div class="progress">
+        <div class="progress-top">
+          <span id="q-counter">Pregunta 1 de 7</span>
+          <span id="q-pct">14%</span>
+        </div>
+        <div class="bar"><span id="q-bar"></span></div>
+      </div>
+      <p class="quiz-q" id="quiz-q"></p>
+      <ul class="opts" id="quiz-opts"></ul>
+      <button class="quiz-back" id="quiz-back" hidden>← atrás</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="screen-result" hidden>
+    <div class="card" id="result-card">
+      <div class="result-head">
+        <div class="result-lumi" id="result-lumi" aria-hidden="true"></div>
+        <p class="result-label" id="result-label"></p>
+      </div>
+      <div class="result-body" id="result-body"></div>
+
+      <hr class="divider">
+
+      <p class="reflect-title">Hoy mismo, esto es lo que tu trabajo te deja:</p>
+      <p class="reflect-sub">Cuatro cosas que todo trabajo debería darte. Mira cuáles tienes encendidas.</p>
+      <div class="reflect" id="reflect"></div>
+
+      <hr class="divider">
+
+      <div class="step" id="result-step"></div>
+
+      <div id="result-resources" style="margin-top:18px"></div>
+
+      <hr class="divider">
+
+      <p class="closing-line">Eso que andas buscando —sentirte capaz, tener un lugar, encontrarle sentido— nunca estuvo en un solo sitio, y nunca dependió solo de tu trabajo. Las partes que tu empleo no alimenta, puedes empezar a alimentarlas tú.</p>
+
+      <div class="result-actions" style="margin-top:26px">
+        <button class="btn ghost" id="restart">Hacerlo de nuevo</button>
+        <button class="btn" id="share">Compartir</button>
+      </div>
+      <p class="copied" id="copied">Enlace copiado ✦</p>
+
+      <p class="credit">
+        Este test se inspira en la investigación de la <b>Dra. Amy Wrzesniewski</b> (Yale) sobre cómo las personas recuperan sentido y valor incluso en los trabajos más ingratos —reconfigurando su labor y creando lo suyo—, y en la teoría de la autodeterminación de <b>Deci y Ryan</b> sobre las necesidades de autonomía, competencia y conexión.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DIRECTORY = "https://kervinduran.github.io/noestassolo/";
+
+  /* ---------------- Lumi (boceto a lápiz, mismo estilo del directorio) ---------------- */
+  var lumiSeq = 0;
+  function lumi(pose){
+    var fid = "pencil"+(lumiSeq++);
+    var eyes, mouth, pointer="", extra="";
+    var hangs =
+      '<path d="M30 93 C26 110 34 122 30 142"/><circle cx="30" cy="143" r="2.7"/>'+
+      '<path d="M50 94 C46 112 54 124 50 146"/><circle cx="50" cy="147" r="2.7"/>'+
+      '<path d="M70 94 C66 113 74 125 70 150"/><circle cx="70" cy="151" r="2.7"/>';
+    var cheek = '<circle cx="46" cy="66" r="1.4" fill="currentColor" stroke="none"/>';
+    var eyesDots = '<circle cx="60" cy="60" r="3.4" fill="currentColor" stroke="none"/><circle cx="84" cy="60" r="3.4" fill="currentColor" stroke="none"/>'+cheek;
+    var eyesHappy = '<path d="M56 61 Q60 56 64 61"/><path d="M80 61 Q84 56 88 61"/>'+cheek;
+    var eyesGentle = '<path d="M55 61 Q60 58 65 61"/><path d="M79 61 Q84 58 89 61"/>'+cheek;
+    var mouthBig = '<path d="M58 69 Q72 82 86 69"/>';
+    var mouthSoft = '<path d="M61 71 Q72 77 83 71"/>';
+
+    if(pose==="senala"){ /* intro: señala hacia el botón de abajo */
+      eyes=eyesDots; mouth=mouthBig;
+      pointer='<path d="M92 94 C112 103 122 121 118 143"/><circle cx="118" cy="144" r="3"/>';
+    } else if(pose==="celebra"){ /* te forma */
+      eyes=eyesHappy; mouth=mouthBig;
+      pointer='<path d="M104 90 C122 84 131 66 132 45"/><circle cx="132" cy="44" r="3"/>';
+      extra='<g stroke-width="1.7"><path d="M123 35 l-5 -5"/><path d="M133 31 l0 -7"/><path d="M141 36 l6 -4"/></g>';
+    } else if(pose==="piensa"){ /* encrucijada */
+      eyes=eyesDots; mouth=mouthSoft;
+      pointer='<path d="M100 92 C116 88 113 76 99 73"/><circle cx="97" cy="72" r="2.7"/>';
+    } else { /* acompana: te roba — gesto cálido que se acerca */
+      eyes=eyesGentle; mouth=mouthSoft;
+      pointer='<path d="M96 95 C108 108 105 126 91 134"/><circle cx="90" cy="135" r="2.7"/>';
+      extra='<path d="M104 148 c-2.5 -3.5 -7 -2 -7 1.4 c0 3.4 7 6.6 7 6.6 c0 0 7 -3.2 7 -6.6 c0 -3.4 -4.5 -4.9 -7 -1.4 z" fill="currentColor" stroke="none" opacity=".5"/>';
+    }
+
+    return '<svg viewBox="0 0 152 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lumi, una medusa dibujada a lápiz">'+
+      '<defs><filter id="'+fid+'" x="-25%" y="-25%" width="150%" height="155%">'+
+      '<feTurbulence type="fractalNoise" baseFrequency="0.018 0.024" numOctaves="3" seed="7" result="n"/>'+
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>'+
+      '</filter></defs>'+
+      '<g filter="url(#'+fid+')" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path d="M20 92 C18 46 50 24 70 24 C90 24 122 46 120 92"/>'+
+      '<path d="M20 92 Q33 101 46 92 Q59 83 72 92 Q86 101 99 92 Q110 85 120 92"/>'+
+      eyes + mouth + hangs + pointer + extra +
+      '</g></svg>';
+  }
+
+  /* ---------------- Variables del sueño ---------------- */
+  var DREAMS = {
+    escribir:{short:"ese texto que llevas dentro",
+      line:"Ese texto que llevas dentro no necesita permiso de nadie para existir."},
+    cocinar:{short:"esos tutoriales que imaginas",
+      line:"Esos tutoriales que sueñas grabar: el mundo todavía no sabe que los necesita. Empieza por uno."},
+    manos:{short:"eso que tus manos quieren construir",
+      line:"Eso que tus manos quieren construir ya existe en tu cabeza. Hoy puede empezar a salir."},
+    emprender:{short:"ese proyecto propio que imaginas",
+      line:"Ese proyecto propio que imaginas no nace grande: nace empezando."},
+    arte:{short:"esa obra que solo tú puedes hacer",
+      line:"Esa obra que solo tú puedes hacer no le pertenece a tu trabajo. Te pertenece a ti."},
+    otra:{short:"eso que sueñas crear",
+      line:"Eso que sueñas crear no necesita permiso de nadie para empezar."}
+  };
+
+  /* ---------------- Preguntas ---------------- */
+  /* dim sirve para el reflejo de las 4 fuentes (Q1–Q4). Q5–Q7 alimentan el veredicto. */
+  var QUESTIONS = [
+    {dim:"amor", q:"Cuando piensas en lo que haces cada día, ¿qué sientes?",
+     a:[{t:"Hago algo que me importa o disfruto",s:2},
+        {t:"A ratos sí, a ratos no",s:1},
+        {t:"Hago cosas que no tienen nada que ver conmigo",s:0}]},
+    {dim:"talento", q:"¿Tu trabajo te deja demostrar y mejorar lo que sabes hacer?",
+     a:[{t:"Sí, crezco y aprendo seguido",s:2},
+        {t:"Depende del día",s:1},
+        {t:"Siento que lo que sé se está oxidando",s:0}]},
+    {dim:"voz", q:"Cuando propones una idea, ¿qué pasa?",
+     a:[{t:"Me escuchan y a veces la aplican",s:2},
+        {t:"A veces la consideran",s:1},
+        {t:"Me dicen: «Esas no son parte de tus funciones»",s:0}]},
+    {dim:"trato", q:"Lo que recibes (sueldo, trato, condiciones), ¿es justo por lo que das?",
+     a:[{t:"Es justo",s:2},
+        {t:"Ni bien ni mal",s:1},
+        {t:"Doy mucho más de lo que recibo",s:0}]},
+    {dim:"autoestima", q:"Desde que estás ahí, la imagen que tienes de ti mismo/a…",
+     a:[{t:"Ha mejorado",s:2},
+        {t:"Sigue más o menos igual",s:1},
+        {t:"Se ha vuelto más pequeña",s:0}]},
+    {dim:"agencia", q:"Fuera del trabajo, ¿estás construyendo algo tuyo?",
+     a:[{t:"Sí, tengo algo propio en marcha",s:2},
+        {t:"Lo pensé, pero no he empezado",s:1},
+        {t:"No me queda energía para nada más",s:0}]},
+    {dim:"trampa", q:"Si quisieras irte mañana, ¿podrías?",
+     a:[{t:"Tengo opciones",s:2},
+        {t:"Es complicado, pero posible",s:1},
+        {t:"Me siento atrapado/a",s:0}]}
+  ];
+
+  var REFLECT_LABELS = {
+    amor:"Hacer lo que te importa",
+    talento:"Crecer en lo que sabes",
+    voz:"Que te escuchen",
+    trato:"Un trato justo"
+  };
+
+  /* ---------------- Resultados ---------------- */
+  function results(dream){
+    return {
+      forma:{
+        cls:"res-forma", lumi:"celebra",
+        label:"Te está formando (aunque a veces no lo sientas)",
+        body:'<p>Lo que vives tiene fricción, pero es de la sana: estás incómodo/a porque estás creciendo.</p>'+
+             '<p class="soft">Tu trabajo, con sus altibajos, todavía te deja ser tú: aprendes, aportas y la imagen que tienes de ti mismo/a no se ha encogido. Eso no es suerte — es que estás convirtiendo el esfuerzo en capacidad.</p>',
+        stepTag:"Tu paso de esta semana",
+        stepBody:'Aprovecha este momento. <span class="dream">'+dream.line+'</span> Dedícale dos horas, sin esperar que nadie te dé permiso.',
+        resources:'<p class="resources">Hoy la balanza está de tu lado. Guarda esto por si algún día cambia: en <a href="'+DIRECTORY+'" target="_blank" rel="noopener">No Estás Solo</a> reuní líneas de escucha y apoyo, gratis y sin juicios.</p>'
+      },
+      cruce:{
+        cls:"res-cruce", lumi:"piensa",
+        label:"Estás en la encrucijada",
+        body:'<p>Te está costando. Hay días en que este trabajo te da y días en que te quita — y todavía no está claro hacia qué lado se inclina.</p>'+
+             '<p class="soft">Este es justo el punto donde muchos se quedan callados durante meses, creyendo que es lo que merecen. No lo es. La diferencia entre que esto te forme o te robe no la decide tu jefe: la decides tú, con lo que hagas fuera de ese contrato.</p>',
+        stepTag:"Empieza a inclinar la balanza",
+        stepBody:'Hazlo tú, no para renunciar mañana, sino para recordarte de qué eres capaz. <span class="dream">'+dream.line+'</span>',
+        resources:'<p class="resources">Y si en alguno de esos días malos el peso se vuelve demasiado, no tienes que sostenerlo en silencio. En <a href="'+DIRECTORY+'" target="_blank" rel="noopener">No Estás Solo</a> hay personas listas para escucharte de verdad.</p>'
+      },
+      roba:{
+        cls:"res-roba", lumi:"acompana",
+        label:"Te está robando — y mereces mucho más",
+        body:'<p>Esto no es lo que mereces, y sentirlo así no te hace débil ni exagerado/a. Te hace honesto/a.</p>'+
+             '<p class="soft">Un trabajo así no solo te quita tiempo: te quita la imagen que tienes de ti mismo/a. Te hace creer que estudiaste para nada, que pedir lo tuyo te vuelve un problema, que este es tu nivel. Nada de eso es verdad. Lo que se apagó se puede volver a encender — y no depende de que ellos te valoren primero.</p>',
+        stepTag:"Empieza por algo pequeño y tuyo",
+        stepBody:'<span class="dream">'+dream.line+'</span> Un solo paso esta semana basta para recordarte quién eres fuera de ese contrato.',
+        resources:'<div class="rescue"><strong>No tienes que cargar con todo solo/a.</strong> Si esto pesa más de lo que puedes hoy, hablar con alguien no es rendirse — es cuidarte. En <a href="'+DIRECTORY+'" target="_blank" rel="noopener">No Estás Solo</a> reuní líneas de escucha gratuitas, anónimas y disponibles ahora mismo.</div>'
+      }
+    };
+  }
+
+  /* ---------------- Estado ---------------- */
+  var state = { dream:null, dreamKey:null, answers:[], idx:0 };
+
+  /* ---------------- Helpers ---------------- */
+  function $(id){ return document.getElementById(id); }
+  function show(id){
+    ["screen-intro","screen-seed","screen-quiz","screen-result"].forEach(function(s){
+      $(s).hidden = (s!==id);
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  /* ---------------- Intro ---------------- */
+  $("lumi-intro").innerHTML = lumi("senala");
+  $("go-seed").addEventListener("click", function(){ show("screen-seed"); });
+
+  /* ---------------- Seed ---------------- */
+  var seedChips = $("seed-chips").querySelectorAll(".chip");
+  Array.prototype.forEach.call(seedChips, function(chip){
+    chip.addEventListener("click", function(){
+      Array.prototype.forEach.call(seedChips, function(c){ c.classList.remove("sel"); });
+      chip.classList.add("sel");
+      state.dreamKey = chip.getAttribute("data-dream");
+      var other = $("seed-other");
+      if(state.dreamKey==="otra"){ other.classList.add("show"); $("seed-other-input").focus(); }
+      else { other.classList.remove("show"); }
+      $("go-quiz").disabled = false;
+    });
+  });
+
+  $("go-quiz").addEventListener("click", function(){
+    if(!state.dreamKey) return;
+    if(state.dreamKey==="otra"){
+      var txt = $("seed-other-input").value.trim();
+      if(txt){
+        state.dream = { short:txt, line:"«"+txt+"» no necesita permiso de nadie para empezar. Hoy es un buen día para el primer paso." };
+      } else {
+        state.dream = DREAMS.otra;
+      }
+    } else {
+      state.dream = DREAMS[state.dreamKey];
+    }
+    state.idx = 0; state.answers = [];
+    renderQuestion();
+    show("screen-quiz");
+  });
+
+  /* ---------------- Quiz ---------------- */
+  function renderQuestion(){
+    var qi = state.idx, Q = QUESTIONS[qi];
+    var n = QUESTIONS.length;
+    $("q-counter").textContent = "Pregunta "+(qi+1)+" de "+n;
+    var pct = Math.round(((qi)/n)*100);
+    $("q-pct").textContent = pct+"%";
+    $("q-bar").style.width = pct+"%";
+    $("quiz-q").textContent = Q.q;
+
+    var ul = $("quiz-opts");
+    ul.innerHTML = "";
+    Q.a.forEach(function(opt, i){
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = '<span class="mark"></span><span>'+opt.t+'</span>';
+      if(state.answers[qi] === i) b.classList.add("chosen");
+      b.addEventListener("click", function(){ choose(i, b); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+
+    $("quiz-back").hidden = (qi===0);
+  }
+
+  function choose(i, btn){
+    state.answers[state.idx] = i;
+    var sib = btn.parentNode.parentNode.querySelectorAll(".opt");
+    Array.prototype.forEach.call(sib, function(o){ o.classList.remove("chosen"); });
+    btn.classList.add("chosen");
+    // avanzar con un pequeño respiro
+    setTimeout(function(){
+      if(state.idx < QUESTIONS.length - 1){
+        state.idx++;
+        renderQuestion();
+      } else {
+        $("q-bar").style.width = "100%";
+        $("q-pct").textContent = "100%";
+        renderResult();
+        show("screen-result");
+      }
+    }, 260);
+  }
+
+  $("quiz-back").addEventListener("click", function(){
+    if(state.idx>0){ state.idx--; renderQuestion(); }
+  });
+
+  /* ---------------- Resultado ---------------- */
+  function renderResult(){
+    var total = 0;
+    state.answers.forEach(function(ansIdx, qi){
+      total += QUESTIONS[qi].a[ansIdx].s;
+    });
+    // 0–14
+    var key = total >= 10 ? "forma" : (total >= 5 ? "cruce" : "roba");
+    var R = results(state.dream)[key];
+
+    var card = $("result-card");
+    card.className = "card " + R.cls;
+    $("result-lumi").innerHTML = lumi(R.lumi);
+    $("result-label").textContent = R.label;
+    $("result-body").innerHTML = R.body;
+    $("result-step").innerHTML = '<span class="step-tag">'+R.stepTag+'</span>'+R.stepBody;
+    $("result-resources").innerHTML = R.resources;
+
+    // Reflejo de las 4 fuentes (Q1–Q4)
+    var box = $("reflect");
+    box.innerHTML = "";
+    ["amor","talento","voz","trato"].forEach(function(dim){
+      var qi = QUESTIONS.map(function(q){return q.dim;}).indexOf(dim);
+      var s = QUESTIONS[qi].a[state.answers[qi]].s;
+      var cls = s===2 ? "on" : (s===1 ? "half" : "off");
+      var stateTxt = s===2 ? "Encendida" : (s===1 ? "A medias" : "Apagada");
+      var row = document.createElement("div");
+      row.className = "rf "+cls;
+      row.innerHTML = '<span class="led"></span><span>'+REFLECT_LABELS[dim]+'</span><span class="led-state">'+stateTxt+'</span>';
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------------- Acciones finales ---------------- */
+  $("restart").addEventListener("click", function(){
+    state = { dream:null, dreamKey:null, answers:[], idx:0 };
+    Array.prototype.forEach.call(seedChips, function(c){ c.classList.remove("sel"); });
+    $("seed-other").classList.remove("show");
+    $("seed-other-input").value = "";
+    $("go-quiz").disabled = true;
+    show("screen-intro");
+  });
+
+  $("share").addEventListener("click", function(){
+    var url = window.location.href;
+    var text = "Hice este test: ¿tu trabajo te está drenando o te está formando? A veces lo peor que te pasa en el trabajo… es lo que necesitabas.";
+    if(navigator.share){
+      navigator.share({ title:"¿Tu trabajo te drena o te forma?", text:text, url:url }).catch(function(){});
+    } else if(navigator.clipboard){
+      navigator.clipboard.writeText(text+" "+url).then(function(){
+        var c = $("copied"); c.classList.add("show");
+        setTimeout(function(){ c.classList.remove("show"); }, 2200);
+      }).catch(function(){});
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
